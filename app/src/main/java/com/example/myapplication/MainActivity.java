@@ -1,13 +1,16 @@
 package com.example.myapplication;
 
+import android.content.DialogInterface;
 import android.os.Bundle;
 import android.view.View;
 import android.widget.Button;
 import android.widget.ImageView;
 import android.widget.RadioButton;
 import android.widget.TextView;
+import android.widget.Toast;
 
 import androidx.activity.EdgeToEdge;
+import androidx.appcompat.app.AlertDialog;
 import androidx.appcompat.app.AppCompatActivity;
 import androidx.core.graphics.Insets;
 import androidx.core.view.ViewCompat;
@@ -43,7 +46,7 @@ public class MainActivity extends AppCompatActivity {
         imageViewZdjecie = findViewById(R.id.imageViewZdjecieDoPytania);
 
         pytaniaZamkniete = new ArrayList<>();
-        pytaniaZamkniete.add(new PytanieZamkniete("Które to schronisko?", R.drawable.zad1, "Na Rysiance.", "Na Wielkiej Raczy.", "Na Wielkiej Rycerzowej.", 'C'));
+        pytaniaZamkniete.add(new PytanieZamkniete("Które to schronisko?", R.drawable.zad1, "Na Rysiance.", "Na Wielkiej Raczy.", "Na Wielkiej Rycerzowej.", 'B'));
         pytaniaZamkniete.add(new PytanieZamkniete("Zwierzę na zdjęciu to", R.drawable.zad2, "owczarek.", "wilk.", "kozica.", 'A'));
         pytaniaZamkniete.add(new PytanieZamkniete("W oddali są widoczne", R.drawable.zad3, "Himalaje.", "Alpy.", "Tatry", 'C'));
 
@@ -68,8 +71,28 @@ public class MainActivity extends AppCompatActivity {
 
                         obecnyIndex++;
 
-                        if(obecnyIndex >= pytaniaZamkniete.size())
+                        if(obecnyIndex >= pytaniaZamkniete.size()){
+                            AlertDialog.Builder builder = new AlertDialog.Builder(MainActivity.this);
+                            builder.setTitle("Ilosc punktów: " + liczbaPunktow);
+                            builder.setMessage("Czy chcesz zaczać jeszce raz?");
+                            builder.setPositiveButton("Tak", new DialogInterface.OnClickListener() {
+                                @Override
+                                public void onClick(DialogInterface dialogInterface, int i) {
+                                    liczbaPunktow = 0;
+                                }
+                            });
+                            builder.setNegativeButton("Nie", new DialogInterface.OnClickListener() {
+                                @Override
+                                public void onClick(DialogInterface dialogInterface, int i) {
+                                    System.exit(0);
+                                }
+                            });
+
+                            AlertDialog dialog = builder.create();
+                            dialog.show();
                             obecnyIndex = 0;
+                        }
+
 
                         imageViewZdjecie.setImageResource(pytaniaZamkniete.get(obecnyIndex).getIdZdjPytania());
 

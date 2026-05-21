@@ -14,9 +14,8 @@
         android:id="@+id/imageViewZdjecieDoPytania"
         android:layout_width="wrap_content"
         android:paddingTop="24dp"
-        android:layout_height="wrap_content"
+        android:layout_height="350dp"
         android:layout_gravity="center"
-        android:adjustViewBounds="true"
         app:srcCompat="@drawable/zad1" />
 
     <TextView
